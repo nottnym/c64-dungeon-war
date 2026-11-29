@@ -69,10 +69,12 @@ dátovými súbormi na disku. Hra beží v hlavnej slučke s pevným krokom 25 H
 <pre>cd game
 bash build.sh          # → build/dungeon.prg, build/dungeon.d64, build/dungeon.asm (+ .labels, .vars)</pre>
 <ul>
-<li>Kompilátor je <code>cs64build</code> z repozitára Bruce Lee (<code>../../Bruce Lee/tools/cs64build</code>), postavený nad
-<code>C64U-Code.Shared</code> (štandardné knižnice <code>std:*</code> sú v <code>C64U-Code.Shared/CSharp64/StdLib.cs</code>).</li>
-<li><code>build.sh</code> po preklade skontroluje, že kód končí pod <code>$8400</code> (kompilátor to nekontroluje) a vypíše
-<code>koniec kódu $xxxx (rezerva …)</code>. Pri prekročení PRG a D64 zmaže.</li>
+<li>Kompilátor je <code>c64u</code> z repozitára C64U-Code (<code>C64U-Code.Cli</code>, <code>docs/command-line.html</code>);
+<code>build.sh</code> si ho pri každom behu preloží do <code>build/c64u</code>. Štandardné knižnice <code>std:*</code> sú
+v <code>C64U-Code.Shared/CSharp64/StdLib.cs</code>.</li>
+<li>Koniec kódu pod <code>$8400</code> stráži <code>memoryLayout { code = $0801..$83FF … }</code> v <code>dungeon.cs64</code>: pri
+prekročení je to chyba prekladu a PRG ani D64 nevzniknú. Pri úspechu preklad vypíše
+<code>Kód a dáta: $0810..$xxxx (…), rezerva … B do $83FF</code>. Kontrola platí aj v appke C64U Code.</li>
 <li><code>build/dungeon.asm</code> je vygenerovaný assembler – najlepší nástroj na overenie, čo kompilátor naozaj spravil
 (adresy premenných v <code>build/dungeon.vars</code>).</li>
 </ul>
